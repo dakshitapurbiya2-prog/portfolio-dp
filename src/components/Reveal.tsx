@@ -13,6 +13,12 @@ export function Reveal({ children, className = '' }: RevealProps) {
     const el = ref.current;
     if (!el) return;
 
+    const rect = el.getBoundingClientRect();
+    if (rect.top < window.innerHeight + 60) {
+      setVisible(true);
+      return;
+    }
+
     const observer = new IntersectionObserver(
       (entries) => {
         if (entries.some((entry) => entry.isIntersecting)) {
@@ -20,7 +26,7 @@ export function Reveal({ children, className = '' }: RevealProps) {
           observer.disconnect();
         }
       },
-      { rootMargin: '0px 0px -60px 0px', threshold: 0.05 }
+      { rootMargin: '0px 0px -20px 0px', threshold: 0 }
     );
 
     observer.observe(el);

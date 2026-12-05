@@ -54,7 +54,7 @@ export function Navbar({ theme, onToggleTheme, onReplayPortal }: NavbarProps) {
     <header
       className={`sticky top-0 z-40 transition-colors duration-300 ${
         scrolled
-          ? 'border-b border-border bg-atelier/92 backdrop-blur-md'
+          ? 'border-b border-border bg-atelier/95 backdrop-blur-md'
           : 'border-b border-border/50 bg-atelier/80 backdrop-blur-sm'
       }`}
     >

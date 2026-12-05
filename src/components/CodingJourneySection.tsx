@@ -29,8 +29,27 @@ export function CodingJourneySection() {
 
   useEffect(() => {
     let active = true;
+    const cacheKey = `dp-gh-snapshot-${socials.githubUsername}`;
 
     async function loadGitHubActivity() {
+      try {
+        const cachedRaw = window.sessionStorage.getItem(cacheKey);
+        if (cachedRaw) {
+          const cached = JSON.parse(cachedRaw) as {
+            profile: GitHubProfileData;
+            repos: GitHubRepo[];
+          };
+          if (active && cached.profile) {
+            setProfile(cached.profile);
+            setRepos(Array.isArray(cached.repos) ? cached.repos : []);
+            setFetchState('loaded');
+            return;
+          }
+        }
+      } catch {
+        // Ignore sessionStorage errors
+      }
+
       try {
         const [userRes, reposRes] = await Promise.all([
           fetch(`https://api.github.com/users/${socials.githubUsername}`),
@@ -45,10 +64,20 @@ export function CodingJourneySection() {
 
         const userData = (await userRes.json()) as GitHubProfileData;
         const repoData = (await reposRes.json()) as GitHubRepo[];
+        const cleanRepos = Array.isArray(repoData) ? repoData : [];
+
+        try {
+          window.sessionStorage.setItem(
+            cacheKey,
+            JSON.stringify({ profile: userData, repos: cleanRepos })
+          );
+        } catch {
+          // Ignore sessionStorage errors
+        }
 
         if (!active) return;
         setProfile(userData);
-        setRepos(Array.isArray(repoData) ? repoData : []);
+        setRepos(cleanRepos);
         setFetchState('loaded');
       } catch {
         if (active) setFetchState('unavailable');

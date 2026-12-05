@@ -51,7 +51,7 @@ export function BeyondScreenSection() {
                 {leadership.items.map((item) => (
                   <li key={item.id} className="relative pb-10 last:pb-0">
                     <span
-                      className="absolute -left-[30px] top-1.5 h-3 w-3 rounded-full border-2 border-bronze bg-atelier sm:-left-[42px]"
+                      className="absolute -left-6 top-1.5 h-3 w-3 -translate-x-1/2 rounded-full border-2 border-bronze bg-atelier sm:-left-9"
                       aria-hidden="true"
                     />
                     <div className="flex flex-wrap items-center gap-3 font-mono text-xs">
