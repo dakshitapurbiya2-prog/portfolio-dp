@@ -1,35 +1,25 @@
-# Dakshita Purbiya — Personal Portfolio
+# Dakshita Purbiya — Modern Digital Atelier
 
-A minimal, editorial developer portfolio built with **React**, **TypeScript**, **Vite**, and **Tailwind CSS**.
+An art-directed personal portfolio combining **Modern Digital Atelier × Future Lab × Heritage Modern**, built with **React**, **TypeScript**, **Vite**, and **Tailwind CSS**.
+
+## Highlights
+- **Architectural Portal Intro**: Full-screen cusped-arch metallic doorway introduction with subtle pointer parallax, parting doorway animation, and instant *Skip intro* / replay controls.
+- **Split Editorial Hero**: Original portrait framed with custom **DP** architectural monogram, direct **Download Resume** (`/Dakshita-Purbiya-Resume.pdf`), and social links.
+- **Project Case Studies**: Bespoke cover artwork (`public/images/cover-*.jpg`), clearly labelled **Illustrative UI Mockups**, interactive architecture pipelines, problem statements, solutions, and full case study modals for **GeoLens-AI**, **Jan Adhikar**, and **StudentInsight**.
+- **Interactive Technical World**: Skill-to-project trace inspector without fake proficiency percentages.
+- **Coding Journey**: Direct links to GitHub, LeetCode, and HackerRank with live public GitHub repository snapshot when online.
+- **Dark / Light Theme Toggle**: Deep Midnight Atelier (default) and Warm Ivory Heritage Gallery.
 
 ## Updating Content
-
-All portfolio data—projects, repository links, LeetCode/HackerRank URLs, coding activity, education grades, leadership timeline, certifications, and optional form endpoint—lives in one file:
-
+All portfolio copy, links, projects, academic metrics, and certifications are maintained in:
 - `src/data/portfolio.ts`
 
-### Quick Updates
-- **Coding Profiles**: Set `socials.leetcode` and `socials.hackerrank` in `src/data/portfolio.ts`.
-- **Project Links**: Add `repoUrl` or `liveUrl` on any project inside `PORTFOLIO_DATA.projects`.
-- **Academic Scores**: Update `PORTFOLIO_DATA.education.metrics` each semester.
-- **Contact Form Backend (optional)**: Add a Formspree or Web3Forms URL to `PORTFOLIO_DATA.meta.formEndpoint`. When empty, the form opens a prefilled email draft via `mailto:`.
-
-## Local Development
+## Local Development & Build
 
 ```bash
 npm install
 npm run dev
-```
-
-## Production Build
-
-```bash
 npm run build
-npm run preview
 ```
 
-## Deployment
-
-Ready for zero-config deployment on **Vercel** (`vercel.json`) or **Netlify** (`netlify.toml`):
-- Build command: `npm run build`
-- Output directory: `dist`
+Deployment configurations are included for **Netlify** (`netlify.toml`) and **Vercel** (`vercel.json`).

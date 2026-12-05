@@ -7,16 +7,18 @@ interface SectionHeaderProps {
 
 export function SectionHeader({ index, label, title, description }: SectionHeaderProps) {
   return (
-    <div className="mb-12 border-b border-border pb-6">
-      <div className="mb-3 flex items-center gap-3 font-mono text-xs uppercase tracking-[0.16em] text-muted">
-        <span className="rounded border border-accent/30 bg-accent-soft px-2 py-0.5 text-accent">
+    <div className="mb-14 border-b border-border pb-7">
+      <div className="mb-3 flex items-center gap-3 font-mono text-xs uppercase tracking-[0.18em] text-muted">
+        <span className="rounded border border-bronze/35 bg-bronze-soft px-2.5 py-0.5 text-bronze">
           {index}
         </span>
-        <span aria-hidden="true">/</span>
+        <span className="text-steel" aria-hidden="true">
+          /
+        </span>
         <span>{label}</span>
       </div>
       <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
-        <h2 className="font-serif text-3xl font-normal tracking-tight text-ink sm:text-4xl">
+        <h2 className="font-serif text-3xl font-medium tracking-tight text-ink sm:text-5xl">
           {title}
         </h2>
         {description ? (

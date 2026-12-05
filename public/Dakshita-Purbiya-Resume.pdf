@@ -1,0 +1,67 @@
+%PDF-1.4
+1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj
+2 0 obj << /Type /Pages /Kids [3 0 R] /Count 1 >> endobj
+3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 4 0 R /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> >> endobj
+4 0 obj << /Length 5350 >> stream
+0.070 0.090 0.120 RG 1.20 w 48.0 745.0 m 547.0 745.0 l S
+0.820 0.780 0.720 RG 0.60 w 48.0 731.0 m 547.0 731.0 l S
+0.820 0.780 0.720 RG 0.60 w 48.0 673.0 m 547.0 673.0 l S
+0.820 0.780 0.720 RG 0.60 w 48.0 599.0 m 547.0 599.0 l S
+0.820 0.780 0.720 RG 0.60 w 48.0 528.0 m 547.0 528.0 l S
+0.820 0.780 0.720 RG 0.60 w 48.0 377.0 m 547.0 377.0 l S
+0.820 0.780 0.720 RG 0.60 w 48.0 306.0 m 547.0 306.0 l S
+BT /F2 20.0 Tf 0.070 0.090 0.120 rg 1 0 0 1 48.0 795.0 Tm (DAKSHITA PURBIYA) Tj ET
+BT /F1 10.0 Tf 0.280 0.320 0.380 rg 1 0 0 1 48.0 779.0 Tm (B.Tech Computer Science Engineering \(AI & ML\) | Bansal Institute of Science and Technology, Bhopal) Tj ET
+BT /F1 9.0 Tf 0.280 0.320 0.380 rg 1 0 0 1 48.0 765.0 Tm (Email: dakshitpurbiya2@gmail.com  |  GitHub: github.com/dakshitapurbiya2-prog  |  LinkedIn: linkedin.com/in/dakshita-purbiya) Tj ET
+BT /F1 9.0 Tf 0.280 0.320 0.380 rg 1 0 0 1 48.0 753.0 Tm (LeetCode: leetcode.com/u/dakshita2192  |  HackerRank: hackerrank.com/profile/0112AL251020) Tj ET
+BT /F2 10.5 Tf 0.520 0.380 0.220 rg 1 0 0 1 48.0 735.0 Tm (CAREER OBJECTIVE) Tj ET
+BT /F1 9.8 Tf 0.070 0.090 0.120 rg 1 0 0 1 48.0 721.0 Tm (Motivated 2nd-year B.Tech Computer Science Engineering \(AI & ML\) student with a keen interest in artificial) Tj ET
+BT /F1 9.8 Tf 0.070 0.090 0.120 rg 1 0 0 1 48.0 708.0 Tm (intelligence, software development, and problem-solving. Seeking opportunities to learn, apply technical) Tj ET
+BT /F1 9.8 Tf 0.070 0.090 0.120 rg 1 0 0 1 48.0 695.0 Tm (skills, and build practical real-world systems.) Tj ET
+BT /F2 10.5 Tf 0.520 0.380 0.220 rg 1 0 0 1 48.0 677.0 Tm (EDUCATION) Tj ET
+BT /F2 10.0 Tf 0.070 0.090 0.120 rg 1 0 0 1 48.0 663.0 Tm (B.Tech - Computer Science Engineering \(AI & ML\)  \(2025 - 2029\)) Tj ET
+BT /F1 9.5 Tf 0.250 0.290 0.350 rg 1 0 0 1 48.0 650.0 Tm (Bansal Institute of Science and Technology, Bhopal  |  Semester 2 SGPA: 8.19  |  CGPA: 7.75) Tj ET
+BT /F2 10.0 Tf 0.070 0.090 0.120 rg 1 0 0 1 48.0 634.0 Tm (Class XII - Maharashtra State Board  \(2025 | 60%\)) Tj ET
+BT /F1 9.5 Tf 0.250 0.290 0.350 rg 1 0 0 1 48.0 621.0 Tm (Sardar Vallabhbhai Patel Jr. College, Mumbai) Tj ET
+BT /F2 10.5 Tf 0.520 0.380 0.220 rg 1 0 0 1 48.0 603.0 Tm (TECHNICAL SKILLS) Tj ET
+BT /F1 9.6 Tf 0.070 0.090 0.120 rg 1 0 0 1 48.0 589.0 Tm (Programming:   Python, C++, SQL, OOP) Tj ET
+BT /F1 9.6 Tf 0.070 0.090 0.120 rg 1 0 0 1 48.0 576.0 Tm (AI / ML:       Machine Learning, NLP, Computer Vision, Transformers, PyTorch) Tj ET
+BT /F1 9.6 Tf 0.070 0.090 0.120 rg 1 0 0 1 48.0 563.0 Tm (Development:   FastAPI, Streamlit, React Native, SQLite) Tj ET
+BT /F1 9.6 Tf 0.070 0.090 0.120 rg 1 0 0 1 48.0 550.0 Tm (Tools:         Git, GitHub, VS Code, Anaconda) Tj ET
+BT /F2 10.5 Tf 0.520 0.380 0.220 rg 1 0 0 1 48.0 532.0 Tm (PROJECTS & HACKATHONS) Tj ET
+BT /F2 10.0 Tf 0.070 0.090 0.120 rg 1 0 0 1 48.0 518.0 Tm (01. GeoLens-AI  |  Smart India Hackathon 2026 \(Team 404 Found | Space Technology\)) Tj ET
+BT /F1 9.5 Tf 0.070 0.090 0.120 rg 1 0 0 1 48.0 505.0 Tm (    AI-powered Vision-Language Assistant to analyze satellite images using natural-language queries.) Tj ET
+BT /F1 9.2 Tf 0.280 0.320 0.380 rg 1 0 0 1 48.0 493.0 Tm (    Features: Satellite image interpretation, object & change detection. Stack: Python, FastAPI, PyTorch, Transformers.) Tj ET
+BT /F2 10.0 Tf 0.070 0.090 0.120 rg 1 0 0 1 48.0 477.0 Tm (02. Jan Adhikar  |  BGI Hackathon 2026 \(Team 404 Found\)) Tj ET
+BT /F1 9.5 Tf 0.070 0.090 0.120 rg 1 0 0 1 48.0 464.0 Tm (    AI-powered citizen grievance platform automating classification, priority routing, and department dispatch.) Tj ET
+BT /F1 9.2 Tf 0.280 0.320 0.380 rg 1 0 0 1 48.0 452.0 Tm (    Features: Multilingual filing, geospatial heatmaps, Hyperledger Fabric audit.) Tj ET
+BT /F1 9.2 Tf 0.280 0.320 0.380 rg 1 0 0 1 48.0 440.0 Tm (    Stack: Python, FastAPI, React Native, IndicBERT, spaCy, Hyperledger Fabric.) Tj ET
+BT /F2 10.0 Tf 0.070 0.090 0.120 rg 1 0 0 1 48.0 424.0 Tm (03. StudentInsight  |  Student Academic Performance Analytics System) Tj ET
+BT /F1 9.5 Tf 0.070 0.090 0.120 rg 1 0 0 1 48.0 411.0 Tm (    Web platform automating marksheet PDF processing and performance insights.) Tj ET
+BT /F1 9.2 Tf 0.280 0.320 0.380 rg 1 0 0 1 48.0 399.0 Tm (    My Contribution: PDF Processing & Marks Extraction. Stack: Python, Streamlit, FastAPI, SQLite, Pandas, Plotly.) Tj ET
+BT /F2 10.5 Tf 0.520 0.380 0.220 rg 1 0 0 1 48.0 381.0 Tm (CERTIFICATIONS) Tj ET
+BT /F1 9.5 Tf 0.070 0.090 0.120 rg 1 0 0 1 48.0 367.0 Tm (- CS50 Introduction to Programming with Python - Harvard University) Tj ET
+BT /F1 9.5 Tf 0.070 0.090 0.120 rg 1 0 0 1 48.0 354.0 Tm (- C Programming for Beginners - Scholar) Tj ET
+BT /F1 9.5 Tf 0.070 0.090 0.120 rg 1 0 0 1 48.0 341.0 Tm (- Preparing and Delivering Presentations - Saylor) Tj ET
+BT /F1 9.5 Tf 0.070 0.090 0.120 rg 1 0 0 1 48.0 328.0 Tm (- Decision Making - Saylor) Tj ET
+BT /F2 10.5 Tf 0.520 0.380 0.220 rg 1 0 0 1 48.0 310.0 Tm (LEADERSHIP & CO-CURRICULAR ACTIVITIES) Tj ET
+BT /F1 9.5 Tf 0.070 0.090 0.120 rg 1 0 0 1 48.0 296.0 Tm (- Joint Secretary, English Club - Bansal Institute of Science and Technology) Tj ET
+BT /F1 9.5 Tf 0.070 0.090 0.120 rg 1 0 0 1 48.0 283.0 Tm (- Anchor - Bansal Utsav 2026, Kavya Diwas 2026, and Faculty Development Programme 2026) Tj ET
+BT /F1 9.5 Tf 0.070 0.090 0.120 rg 1 0 0 1 48.0 270.0 Tm (- Third Prize - Kavya Diwas 2025) Tj ET
+endstream
+endobj
+5 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> endobj
+6 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >> endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000005653 00000 n 
+0000005723 00000 n 
+trailer << /Size 7 /Root 1 0 R >>
+startxref
+5798
+%%EOF
