@@ -170,6 +170,8 @@ export const PORTFOLIO_DATA = {
         { name: 'Computer Vision', projects: ['geolens-ai'] },
         { name: 'Transformers', projects: ['geolens-ai', 'jan-adhikar'] },
         { name: 'PyTorch', projects: ['geolens-ai'] },
+        { name: 'IndicBERT', projects: ['jan-adhikar'] },
+        { name: 'spaCy', projects: ['jan-adhikar'] },
       ],
     },
     {
@@ -180,6 +182,8 @@ export const PORTFOLIO_DATA = {
       items: [
         { name: 'FastAPI', projects: ['geolens-ai', 'jan-adhikar', 'student-insight'] },
         { name: 'Streamlit', projects: ['student-insight'] },
+        { name: 'Pandas', projects: ['student-insight'] },
+        { name: 'Plotly', projects: ['student-insight'] },
         { name: 'React Native', projects: ['jan-adhikar'] },
         { name: 'SQLite', projects: ['student-insight'] },
       ],

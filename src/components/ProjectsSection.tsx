@@ -103,7 +103,7 @@ export function ProjectsSection({
                   <div className="border-b border-border bg-atelier/70 px-6 py-6 sm:px-8">
                     <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
                       <div
-                        className="inline-flex rounded-full border border-border bg-surface p-1"
+                        className="grid w-full grid-cols-3 gap-1 rounded-full border border-border bg-surface p-1 sm:inline-flex sm:w-auto"
                         role="tablist"
                         aria-label={`${project.title} visual views`}
                       >
@@ -112,42 +112,45 @@ export function ProjectsSection({
                           role="tab"
                           aria-selected={activeTab === 'cover'}
                           onClick={() => setTab(project.id, 'cover')}
-                          className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 font-mono text-xs transition-colors ${
+                          className={`inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-2 py-1.5 font-mono text-[11px] transition-colors sm:px-3.5 sm:text-xs ${
                             activeTab === 'cover'
-                              ? 'bg-bronze text-atelier font-medium'
+                              ? 'bg-bronze font-medium text-atelier'
                               : 'text-muted hover:text-ink'
                           }`}
                         >
-                          <ImageIcon className="h-3.5 w-3.5" />
-                          <span>Cover Visual</span>
+                          <ImageIcon className="h-3 w-3 shrink-0 sm:h-3.5 sm:w-3.5" />
+                          <span className="sm:hidden">Cover</span>
+                          <span className="hidden sm:inline">Cover Visual</span>
                         </button>
                         <button
                           type="button"
                           role="tab"
                           aria-selected={activeTab === 'mockup'}
                           onClick={() => setTab(project.id, 'mockup')}
-                          className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 font-mono text-xs transition-colors ${
+                          className={`inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-2 py-1.5 font-mono text-[11px] transition-colors sm:px-3.5 sm:text-xs ${
                             activeTab === 'mockup'
-                              ? 'bg-bronze text-atelier font-medium'
+                              ? 'bg-bronze font-medium text-atelier'
                               : 'text-muted hover:text-ink'
                           }`}
                         >
-                          <Eye className="h-3.5 w-3.5" />
-                          <span>Interactive Sandbox</span>
+                          <Eye className="h-3 w-3 shrink-0 sm:h-3.5 sm:w-3.5" />
+                          <span className="sm:hidden">Sandbox</span>
+                          <span className="hidden sm:inline">Interactive Sandbox</span>
                         </button>
                         <button
                           type="button"
                           role="tab"
                           aria-selected={activeTab === 'architecture'}
                           onClick={() => setTab(project.id, 'architecture')}
-                          className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 font-mono text-xs transition-colors ${
+                          className={`inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-2 py-1.5 font-mono text-[11px] transition-colors sm:px-3.5 sm:text-xs ${
                             activeTab === 'architecture'
-                              ? 'bg-bronze text-atelier font-medium'
+                              ? 'bg-bronze font-medium text-atelier'
                               : 'text-muted hover:text-ink'
                           }`}
                         >
-                          <Layers className="h-3.5 w-3.5" />
-                          <span>Architecture</span>
+                          <Layers className="h-3 w-3 shrink-0 sm:h-3.5 sm:w-3.5" />
+                          <span className="sm:hidden">Arch</span>
+                          <span className="hidden sm:inline">Architecture</span>
                         </button>
                       </div>
 
@@ -164,7 +167,7 @@ export function ProjectsSection({
                           alt={project.coverAlt}
                           loading="lazy"
                           decoding="async"
-                          className="aspect-[16/7.6] w-full object-cover transition-transform duration-700 group-hover:scale-[1.02]"
+                          className="aspect-[16/10] w-full object-cover transition-transform duration-700 group-hover:scale-[1.02] sm:aspect-[16/7.6]"
                         />
                         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#080B10]/85 via-transparent to-transparent" />
                         <div className="absolute inset-x-0 bottom-0 flex flex-wrap items-end justify-between gap-4 p-5 sm:p-7">
@@ -183,7 +186,7 @@ export function ProjectsSection({
                             onClick={() => setTab(project.id, 'mockup')}
                             className="pointer-events-auto rounded-full border border-[#C8A27A]/60 bg-[#0B0E14]/85 px-4 py-2 font-mono text-xs text-[#F4EFE6] backdrop-blur-sm transition-colors hover:bg-[#C8A27A] hover:text-[#0B0E14]"
                           >
-                            Preview Illustrative UI →
+                            Launch Interactive Sandbox →
                           </button>
                         </div>
                       </div>
@@ -371,8 +374,8 @@ export function ProjectsSection({
               <div className="flex flex-wrap items-center justify-between gap-4 border-t border-border pt-5">
                 <span className="font-mono text-xs text-muted">
                   {modalProject.repoUrl
-                    ? 'Direct repository linked'
-                    : 'Direct repo link can be added in src/data/portfolio.ts'}
+                    ? 'Direct project repository linked'
+                    : 'Project source & updates maintained via GitHub'}
                 </span>
                 <a
                   href={modalProject.repoUrl || socials.github}
