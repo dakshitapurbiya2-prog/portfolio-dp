@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { PORTFOLIO_DATA } from '../data/portfolio';
 import { AtelierMonogram } from './AtelierMonogram';
@@ -12,6 +12,7 @@ export function ArchitecturalPortal({ open, onEnter }: ArchitecturalPortalProps)
   const { portal } = PORTFOLIO_DATA;
   const [opening, setOpening] = useState(false);
   const [offset, setOffset] = useState({ x: 0, y: 0 });
+  const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
   useEffect(() => {
     if (!open) {
@@ -33,6 +34,70 @@ export function ArchitecturalPortal({ open, onEnter }: ArchitecturalPortalProps)
       document.body.style.overflow = '';
     };
   }, [open, onEnter]);
+
+  useEffect(() => {
+    if (!open) return;
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReducedMotion) return;
+
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    let rafId = 0;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    const resize = () => {
+      canvas.width = window.innerWidth * dpr;
+      canvas.height = window.innerHeight * dpr;
+      canvas.style.width = `${window.innerWidth}px`;
+      canvas.style.height = `${window.innerHeight}px`;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+
+    resize();
+    window.addEventListener('resize', resize);
+
+    const motes = Array.from({ length: 34 }, (_, idx) => ({
+      x: ((idx * 97) % 100) / 100,
+      y: ((idx * 53) % 100) / 100,
+      r: 0.7 + (idx % 3) * 0.55,
+      vy: 0.00018 + (idx % 5) * 0.00005,
+      vx: ((idx % 2 === 0 ? 1 : -1) * (0.00004 + (idx % 4) * 0.00002)),
+      alpha: 0.16 + (idx % 4) * 0.11,
+      steel: idx % 5 === 0,
+    }));
+
+    const draw = () => {
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      ctx.clearRect(0, 0, w, h);
+
+      for (const m of motes) {
+        m.y -= m.vy;
+        m.x += m.vx;
+        if (m.y < -0.02) m.y = 1.02;
+        if (m.x < -0.02) m.x = 1.02;
+        if (m.x > 1.02) m.x = -0.02;
+
+        ctx.beginPath();
+        ctx.arc(m.x * w, m.y * h, m.r, 0, Math.PI * 2);
+        ctx.fillStyle = m.steel
+          ? `rgba(110, 143, 166, ${m.alpha})`
+          : `rgba(222, 192, 154, ${m.alpha})`;
+        ctx.fill();
+      }
+
+      rafId = window.requestAnimationFrame(draw);
+    };
+
+    rafId = window.requestAnimationFrame(draw);
+    return () => {
+      window.cancelAnimationFrame(rafId);
+      window.removeEventListener('resize', resize);
+    };
+  }, [open]);
 
   if (!open) return null;
 
@@ -61,6 +126,14 @@ export function ArchitecturalPortal({ open, onEnter }: ArchitecturalPortalProps)
         opening ? 'pointer-events-none' : 'opacity-100'
       }`}
     >
+      {/* Atmospheric Bronze Dust Motes */}
+      <canvas
+        ref={canvasRef}
+        aria-hidden="true"
+        className={`pointer-events-none absolute inset-0 transition-opacity duration-500 ${
+          opening ? 'opacity-0' : 'opacity-100'
+        }`}
+      />
       {/* Atmospheric Bronze & Steel Lighting */}
       <div
         className="pointer-events-none absolute inset-0"

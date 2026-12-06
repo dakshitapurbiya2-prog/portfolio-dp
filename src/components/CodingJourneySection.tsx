@@ -177,34 +177,96 @@ export function CodingJourneySection() {
             </div>
 
             {fetchState === 'loaded' && repos.length > 0 ? (
-              <div className="mt-6 grid gap-4 sm:grid-cols-2">
-                {repos.map((repo) => (
-                  <a
-                    key={repo.id}
-                    href={repo.html_url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group flex flex-col justify-between rounded-xl border border-border bg-atelier/80 p-4 transition-colors hover:border-bronze/60"
-                  >
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="font-mono text-sm font-medium text-ink group-hover:text-bronze">
-                        {repo.name}
-                      </span>
-                      <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-muted group-hover:text-bronze" />
+              <div className="mt-6 space-y-5">
+                {/* Verified Repository Language Distribution */}
+                {(() => {
+                  const counts = repos.reduce<Record<string, number>>((acc, repo) => {
+                    const lang = repo.language;
+                    if (lang) acc[lang] = (acc[lang] ?? 0) + 1;
+                    return acc;
+                  }, {});
+                  const entries = Object.entries(counts);
+                  const total = entries.reduce((sum, [, count]) => sum + count, 0);
+                  if (entries.length === 0 || total === 0) return null;
+
+                  return (
+                    <div className="rounded-xl border border-border bg-atelier/60 p-4">
+                      <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2 font-mono text-[11px]">
+                        <span className="uppercase tracking-wider text-muted">
+                          Detected Repository Languages
+                        </span>
+                        <span className="text-steel">
+                          Across {repos.length} recent public repo{repos.length > 1 ? 's' : ''}
+                        </span>
+                      </div>
+                      <div className="flex h-2 overflow-hidden rounded-full bg-elevated">
+                        {entries.map(([lang, count], idx) => (
+                          <div
+                            key={lang}
+                            title={`${lang}: ${count} repo${count > 1 ? 's' : ''}`}
+                            style={{ width: `${(count / total) * 100}%` }}
+                            className={
+                              idx % 3 === 0
+                                ? 'bg-bronze'
+                                : idx % 3 === 1
+                                  ? 'bg-steel'
+                                  : 'bg-bronze-light'
+                            }
+                          />
+                        ))}
+                      </div>
+                      <div className="mt-2.5 flex flex-wrap gap-3 font-mono text-[11px] text-ink-secondary">
+                        {entries.map(([lang, count], idx) => (
+                          <span key={lang} className="inline-flex items-center gap-1.5">
+                            <span
+                              className={`h-2 w-2 rounded-full ${
+                                idx % 3 === 0
+                                  ? 'bg-bronze'
+                                  : idx % 3 === 1
+                                    ? 'bg-steel'
+                                    : 'bg-bronze-light'
+                              }`}
+                              aria-hidden="true"
+                            />
+                            <span>
+                              {lang} ({count})
+                            </span>
+                          </span>
+                        ))}
+                      </div>
                     </div>
-                    {repo.description ? (
-                      <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-muted">
-                        {repo.description}
-                      </p>
-                    ) : null}
-                    <div className="mt-3 flex items-center justify-between font-mono text-[11px] text-steel">
-                      <span>{repo.language ?? 'Repository'}</span>
-                      <span>
-                        Updated {new Date(repo.updated_at).toLocaleDateString()}
-                      </span>
-                    </div>
-                  </a>
-                ))}
+                  );
+                })()}
+
+                <div className="grid gap-4 sm:grid-cols-2">
+                  {repos.map((repo) => (
+                    <a
+                      key={repo.id}
+                      href={repo.html_url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group flex flex-col justify-between rounded-xl border border-border bg-atelier/80 p-4 transition-colors hover:border-bronze/60"
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="font-mono text-sm font-medium text-ink group-hover:text-bronze">
+                          {repo.name}
+                        </span>
+                        <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-muted group-hover:text-bronze" />
+                      </div>
+                      {repo.description ? (
+                        <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-muted">
+                          {repo.description}
+                        </p>
+                      ) : null}
+                      <div className="mt-3 flex items-center justify-between font-mono text-[11px] text-steel">
+                        <span>{repo.language ?? 'Repository'}</span>
+                        <span>
+                          Updated {new Date(repo.updated_at).toLocaleDateString()}
+                        </span>
+                      </div>
+                    </a>
+                  ))}
+                </div>
               </div>
             ) : (
               <div className="mt-5 flex flex-wrap items-center justify-between gap-4 text-sm text-muted">

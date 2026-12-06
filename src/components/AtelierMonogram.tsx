@@ -21,13 +21,13 @@ export function AtelierMonogram({ size = 'md', className = '' }: AtelierMonogram
         width="42"
         height="42"
         rx="8"
-        className="fill-surface stroke-border"
+        className="fill-surface stroke-border transition-colors duration-300 group-hover:stroke-bronze/70"
         strokeWidth="1"
       />
       {/* Subtle heritage-modern cusped arch frame */}
       <path
         d="M10 35V19C10 13.5 14.5 9.8 22 7.5C29.5 9.8 34 13.5 34 19V35"
-        className="stroke-bronze"
+        className="stroke-bronze transition-colors duration-300 group-hover:stroke-bronze-light"
         strokeWidth="1.2"
         strokeLinecap="round"
       />

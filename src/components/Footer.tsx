@@ -63,8 +63,13 @@ export function Footer() {
         </div>
       </div>
 
-      <div className="mx-auto mt-8 max-w-container border-t border-border px-6 pt-6 font-mono text-[11px] text-muted lg:px-8">
-        &copy; {currentYear} {meta.name}. Modern Digital Atelier — Built with React, TypeScript &amp; Tailwind CSS.
+      <div className="mx-auto mt-8 flex max-w-container flex-wrap items-center justify-between gap-2 border-t border-border px-6 pt-6 font-mono text-[11px] text-muted lg:px-8">
+        <span>
+          &copy; {currentYear} {meta.name}. Modern Digital Atelier — Built with React, TypeScript &amp; Tailwind CSS.
+        </span>
+        <span className="hidden sm:inline text-bronze">
+          Tip: Press Ctrl+K / ⌘K for Quick Atelier Jump
+        </span>
       </div>
     </footer>
   );

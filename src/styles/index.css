@@ -70,6 +70,7 @@
 
   .atelier-card:hover {
     border-color: rgb(var(--accent-bronze) / 0.55);
+    box-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.72), 0 0 36px -18px rgb(var(--accent-bronze) / 0.25);
   }
 }
 

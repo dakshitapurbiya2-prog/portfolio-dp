@@ -470,7 +470,7 @@ export const PORTFOLIO_DATA = {
       },
     ],
     editableNote:
-      'Academic performance and credentials are curated in src/data/portfolio.ts.',
+      'Verified undergraduate academic standing & co-curricular records · RGPV University.',
   } satisfies EducationRecord,
 
   certifications: [

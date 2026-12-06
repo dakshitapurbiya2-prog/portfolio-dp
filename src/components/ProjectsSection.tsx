@@ -133,7 +133,7 @@ export function ProjectsSection({
                           }`}
                         >
                           <Eye className="h-3.5 w-3.5" />
-                          <span>Illustrative UI</span>
+                          <span>Interactive Sandbox</span>
                         </button>
                         <button
                           type="button"

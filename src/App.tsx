@@ -1,13 +1,16 @@
 import { useEffect, useState } from 'react';
 import { ArchitecturalPortal } from './components/ArchitecturalPortal';
 import { BeyondScreenSection } from './components/BeyondScreenSection';
+import { ChapterRail } from './components/ChapterRail';
 import { CodingJourneySection } from './components/CodingJourneySection';
+import { CommandPalette } from './components/CommandPalette';
 import { ContactSection } from './components/ContactSection';
 import { EducationAchievementsSection } from './components/EducationAchievementsSection';
 import { Footer } from './components/Footer';
 import { Hero } from './components/Hero';
 import { Navbar } from './components/Navbar';
 import { ProjectsSection } from './components/ProjectsSection';
+import { RecruiterBriefModal } from './components/RecruiterBriefModal';
 import { TechnicalWorldSection } from './components/TechnicalWorldSection';
 import type { ThemeVariant } from './data/portfolio';
 
@@ -35,6 +38,20 @@ export function App() {
   });
 
   const [inspectedProjectId, setInspectedProjectId] = useState<string | null>(null);
+  const [commandOpen, setCommandOpen] = useState<boolean>(false);
+  const [briefOpen, setBriefOpen] = useState<boolean>(false);
+
+  useEffect(() => {
+    const onGlobalKeyDown = (event: KeyboardEvent) => {
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+        event.preventDefault();
+        setCommandOpen((prev) => !prev);
+      }
+    };
+
+    document.addEventListener('keydown', onGlobalKeyDown);
+    return () => document.removeEventListener('keydown', onGlobalKeyDown);
+  }, []);
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
@@ -77,13 +94,31 @@ export function App() {
 
       <ArchitecturalPortal open={portalOpen} onEnter={dismissPortal} />
 
+      <CommandPalette
+        open={commandOpen}
+        onClose={() => setCommandOpen(false)}
+        theme={theme}
+        onToggleTheme={() =>
+          setTheme((prev) => (prev === 'atelier' ? 'ivory' : 'atelier'))
+        }
+        onReplayPortal={() => setPortalOpen(true)}
+        onOpenBrief={() => setBriefOpen(true)}
+        onInspectProject={setInspectedProjectId}
+      />
+
+      <RecruiterBriefModal open={briefOpen} onClose={() => setBriefOpen(false)} />
+
       <Navbar
         theme={theme}
         onToggleTheme={() =>
           setTheme((prev) => (prev === 'atelier' ? 'ivory' : 'atelier'))
         }
         onReplayPortal={() => setPortalOpen(true)}
+        onOpenCommand={() => setCommandOpen(true)}
+        onOpenBrief={() => setBriefOpen(true)}
       />
+
+      <ChapterRail />
 
       <main id="main-content">
         <Hero />
