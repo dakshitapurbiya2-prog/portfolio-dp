@@ -19,14 +19,14 @@ export function EducationAchievementsSection() {
           <div className="grid gap-8 lg:grid-cols-12">
             {/* B.Tech Education + SGPA */}
             <div className="lg:col-span-6">
-              <div className="atelier-card flex h-full flex-col justify-between rounded-2xl border border-border p-6 shadow-atelier sm:p-8">
+              <div className="atelier-plate flex h-full flex-col justify-between border border-border p-6 shadow-atelier sm:p-8">
                 <div>
-                  <div className="flex items-center justify-between gap-2">
+                  <div className="flex items-center justify-between gap-2 border-b border-border pb-4">
                     <div className="flex items-center gap-2.5 font-mono text-xs uppercase tracking-[0.14em] text-bronze">
                       <GraduationCap className="h-4 w-4" />
                       <span>Education</span>
                     </div>
-                    <span className="rounded-full border border-bronze/35 bg-bronze-soft px-3 py-0.5 font-mono text-[11px] text-bronze">
+                    <span className="border border-bronze/40 bg-bronze-soft px-3 py-0.5 font-mono text-[11px] text-bronze">
                       {education.currentStanding}
                     </span>
                   </div>
@@ -41,16 +41,13 @@ export function EducationAchievementsSection() {
                     {education.duration}
                   </p>
 
-                  <div className="mt-7 grid gap-4 sm:grid-cols-2">
+                  <div className="mt-7 grid divide-y divide-border border border-border bg-atelier/85 sm:grid-cols-2 sm:divide-x sm:divide-y-0">
                     {education.metrics.map((metric) => (
-                      <div
-                        key={metric.label}
-                        className="rounded-xl border border-border bg-atelier/85 p-4"
-                      >
+                      <div key={metric.label} className="p-5">
                         <div className="font-mono text-[11px] uppercase tracking-wider text-muted">
                           {metric.label}
                         </div>
-                        <div className="mt-1.5 font-serif text-3xl font-medium text-bronze">
+                        <div className="mt-1.5 font-serif text-4xl font-medium text-bronze">
                           {metric.value}
                         </div>
                         {metric.note ? (
@@ -71,13 +68,13 @@ export function EducationAchievementsSection() {
 
             {/* Certifications + Hackathons */}
             <div className="space-y-8 lg:col-span-6">
-              <div className="atelier-card rounded-2xl border border-border p-6 shadow-atelier sm:p-8">
-                <div className="flex items-center gap-2.5 font-mono text-xs uppercase tracking-[0.14em] text-bronze">
+              <div className="atelier-plate border border-border p-6 shadow-atelier sm:p-8">
+                <div className="flex items-center gap-2.5 border-b border-border pb-4 font-mono text-xs uppercase tracking-[0.14em] text-bronze">
                   <Award className="h-4 w-4" />
                   <span>Certifications</span>
                 </div>
 
-                <ul className="mt-5 divide-y divide-border">
+                <ul className="mt-4 divide-y divide-border">
                   {certifications.map((cert, index) => (
                     <li
                       key={cert.title}
@@ -99,8 +96,8 @@ export function EducationAchievementsSection() {
                 </ul>
               </div>
 
-              <div className="atelier-card rounded-2xl border border-border p-6 shadow-atelier sm:p-8">
-                <div className="flex items-center gap-2.5 font-mono text-xs uppercase tracking-[0.14em] text-steel">
+              <div className="atelier-plate border border-border p-6 shadow-atelier sm:p-8">
+                <div className="flex items-center gap-2.5 border-b border-border pb-4 font-mono text-xs uppercase tracking-[0.14em] text-steel">
                   <Trophy className="h-4 w-4" />
                   <span>Hackathon Participation</span>
                 </div>
@@ -109,7 +106,7 @@ export function EducationAchievementsSection() {
                   {education.hackathons.map((hack) => (
                     <div
                       key={hack.event}
-                      className="rounded-xl border border-border bg-atelier/80 p-4"
+                      className="border-l-2 border-bronze/60 bg-atelier/80 p-4"
                     >
                       <div className="font-mono text-[11px] text-bronze">
                         {hack.event}

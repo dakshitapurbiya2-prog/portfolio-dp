@@ -9,6 +9,7 @@ import {
   X,
 } from 'lucide-react';
 import { PORTFOLIO_DATA, type ProjectItem } from '../data/portfolio';
+import { BlueprintLensCover } from './BlueprintLensCover';
 import { ProjectArchitectureDiagram } from './ProjectArchitectureDiagram';
 import { ProjectMockupPreview } from './ProjectMockupPreview';
 import { Reveal } from './Reveal';
@@ -68,7 +69,7 @@ export function ProjectsSection({
             description="Each case study pairs problem framing and system architecture with bespoke cover art and clearly labelled illustrative UI mockups."
           />
 
-          <div className="space-y-14">
+          <div className="space-y-16">
             {projects.map((project) => {
               const activeTab = activeVisualTabs[project.id] ?? 'cover';
 
@@ -76,34 +77,43 @@ export function ProjectsSection({
                 <article
                   key={project.id}
                   id={`project-${project.id}`}
-                  className="atelier-card overflow-hidden rounded-2xl border border-border shadow-atelier"
+                  className="atelier-plate relative overflow-hidden border border-border shadow-atelier"
                 >
-                  {/* Case Study Header Bar */}
-                  <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border bg-surface/80 px-6 py-4 sm:px-8">
+                  {/* Monumental Editorial Numeral Watermark */}
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute right-6 top-16 z-0 hidden select-none font-serif text-[7.5rem] font-semibold leading-none text-bronze/[0.045] lg:block"
+                  >
+                    {project.number}
+                  </span>
+
+                  {/* Exhibition Index Header Bar */}
+                  <div className="relative z-10 flex flex-wrap items-center justify-between gap-4 border-b border-border bg-surface/85 px-6 py-4 sm:px-8">
                     <div className="flex flex-wrap items-center gap-3 font-mono text-xs">
-                      <span className="text-bronze">CASE {project.number}</span>
+                      <span className="text-bronze">PLATE {project.number}</span>
                       <span className="text-border" aria-hidden="true">
                         /
                       </span>
                       <span className="text-ink-secondary">{project.context}</span>
                     </div>
 
-                    <div className="flex flex-wrap items-center gap-2">
-                      <span className="rounded-full border border-border bg-atelier px-3 py-1 font-mono text-[11px] text-steel">
-                        {project.domain}
+                    <div className="flex flex-wrap items-center gap-3 font-mono text-[11px]">
+                      <span className="text-steel">{project.domain}</span>
+                      <span className="text-border" aria-hidden="true">
+                        ·
                       </span>
-                      <span className="inline-flex items-center gap-1.5 rounded-full border border-bronze/35 bg-bronze-soft px-3 py-1 font-mono text-[11px] text-bronze">
+                      <span className="inline-flex items-center gap-1.5 text-bronze">
                         <Users className="h-3 w-3" />
                         <span>{project.team}</span>
                       </span>
                     </div>
                   </div>
 
-                  {/* Interactive Visual Stage: Cover Art / Illustrative UI Mockup / Architecture */}
-                  <div className="border-b border-border bg-atelier/70 px-6 py-6 sm:px-8">
+                  {/* Interactive Visual Stage: Optical Blueprint X-Ray Cover / Sandbox / Architecture */}
+                  <div className="relative z-10 border-b border-border bg-atelier/75 px-6 py-6 sm:px-8">
                     <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
                       <div
-                        className="grid w-full grid-cols-3 gap-1 rounded-full border border-border bg-surface p-1 sm:inline-flex sm:w-auto"
+                        className="grid w-full grid-cols-3 gap-1 border border-border bg-surface p-1 sm:inline-flex sm:w-auto"
                         role="tablist"
                         aria-label={`${project.title} visual views`}
                       >
@@ -112,7 +122,7 @@ export function ProjectsSection({
                           role="tab"
                           aria-selected={activeTab === 'cover'}
                           onClick={() => setTab(project.id, 'cover')}
-                          className={`inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-2 py-1.5 font-mono text-[11px] transition-colors sm:px-3.5 sm:text-xs ${
+                          className={`inline-flex items-center justify-center gap-1.5 whitespace-nowrap px-2 py-1.5 font-mono text-[11px] transition-colors sm:px-3.5 sm:text-xs ${
                             activeTab === 'cover'
                               ? 'bg-bronze font-medium text-atelier'
                               : 'text-muted hover:text-ink'
@@ -127,7 +137,7 @@ export function ProjectsSection({
                           role="tab"
                           aria-selected={activeTab === 'mockup'}
                           onClick={() => setTab(project.id, 'mockup')}
-                          className={`inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-2 py-1.5 font-mono text-[11px] transition-colors sm:px-3.5 sm:text-xs ${
+                          className={`inline-flex items-center justify-center gap-1.5 whitespace-nowrap px-2 py-1.5 font-mono text-[11px] transition-colors sm:px-3.5 sm:text-xs ${
                             activeTab === 'mockup'
                               ? 'bg-bronze font-medium text-atelier'
                               : 'text-muted hover:text-ink'
@@ -142,7 +152,7 @@ export function ProjectsSection({
                           role="tab"
                           aria-selected={activeTab === 'architecture'}
                           onClick={() => setTab(project.id, 'architecture')}
-                          className={`inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-2 py-1.5 font-mono text-[11px] transition-colors sm:px-3.5 sm:text-xs ${
+                          className={`inline-flex items-center justify-center gap-1.5 whitespace-nowrap px-2 py-1.5 font-mono text-[11px] transition-colors sm:px-3.5 sm:text-xs ${
                             activeTab === 'architecture'
                               ? 'bg-bronze font-medium text-atelier'
                               : 'text-muted hover:text-ink'
@@ -161,35 +171,10 @@ export function ProjectsSection({
                     </div>
 
                     {activeTab === 'cover' ? (
-                      <div className="group relative overflow-hidden rounded-xl border border-border bg-[#080B10]">
-                        <img
-                          src={project.coverImage}
-                          alt={project.coverAlt}
-                          loading="lazy"
-                          decoding="async"
-                          className="aspect-[16/10] w-full object-cover transition-transform duration-700 group-hover:scale-[1.02] sm:aspect-[16/7.6]"
-                        />
-                        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#080B10]/85 via-transparent to-transparent" />
-                        <div className="absolute inset-x-0 bottom-0 flex flex-wrap items-end justify-between gap-4 p-5 sm:p-7">
-                          <div>
-                            <div className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#C8A27A]">
-                              {project.theme
-                                ? `Theme: ${project.theme}`
-                                : project.context}
-                            </div>
-                            <h3 className="mt-1 font-serif text-3xl font-medium text-[#F4EFE6] sm:text-4xl">
-                              {project.title}
-                            </h3>
-                          </div>
-                          <button
-                            type="button"
-                            onClick={() => setTab(project.id, 'mockup')}
-                            className="pointer-events-auto rounded-full border border-[#C8A27A]/60 bg-[#0B0E14]/85 px-4 py-2 font-mono text-xs text-[#F4EFE6] backdrop-blur-sm transition-colors hover:bg-[#C8A27A] hover:text-[#0B0E14]"
-                          >
-                            Launch Interactive Sandbox →
-                          </button>
-                        </div>
-                      </div>
+                      <BlueprintLensCover
+                        project={project}
+                        onOpenSandbox={() => setTab(project.id, 'mockup')}
+                      />
                     ) : activeTab === 'mockup' ? (
                       <ProjectMockupPreview projectId={project.id} />
                     ) : (
@@ -211,7 +196,7 @@ export function ProjectsSection({
                         </div>
 
                         <div className="grid gap-5 sm:grid-cols-2">
-                          <div className="rounded-xl border border-border bg-atelier/70 p-4">
+                          <div className="border-l-2 border-steel/60 bg-atelier/70 p-4">
                             <div className="font-mono text-[11px] uppercase tracking-[0.14em] text-steel">
                               Problem Statement
                             </div>
@@ -220,7 +205,7 @@ export function ProjectsSection({
                             </p>
                           </div>
 
-                          <div className="rounded-xl border border-border bg-atelier/70 p-4">
+                          <div className="border-l-2 border-bronze/75 bg-atelier/70 p-4">
                             <div className="font-mono text-[11px] uppercase tracking-[0.14em] text-bronze">
                               Solution
                             </div>
@@ -238,7 +223,7 @@ export function ProjectsSection({
                             {project.technologies.map((tech) => (
                               <span
                                 key={tech}
-                                className="rounded-full border border-border bg-elevated px-3 py-1 font-mono text-xs text-ink-secondary"
+                                className="border border-border bg-elevated px-3 py-1 font-mono text-xs text-ink-secondary"
                               >
                                 {tech}
                               </span>
@@ -247,7 +232,7 @@ export function ProjectsSection({
                         </div>
                       </div>
 
-                      <div className="flex flex-col justify-between rounded-xl border border-border bg-atelier/65 p-5 lg:col-span-5">
+                      <div className="flex flex-col justify-between border border-border bg-atelier/65 p-5 lg:col-span-5">
                         <div>
                           <h4 className="mb-4 font-mono text-[11px] uppercase tracking-[0.14em] text-bronze">
                             Key Capabilities
@@ -272,7 +257,7 @@ export function ProjectsSection({
                           <button
                             type="button"
                             onClick={() => onInspectProject(project.id)}
-                            className="inline-flex items-center gap-2 rounded-full border border-bronze/50 bg-bronze-soft px-4 py-2 font-mono text-xs text-ink transition-colors hover:bg-bronze hover:text-atelier"
+                            className="inline-flex items-center gap-2 border border-bronze/55 bg-bronze-soft px-4 py-2 font-mono text-xs text-ink transition-colors hover:bg-bronze hover:text-atelier"
                           >
                             <Layers className="h-3.5 w-3.5" />
                             <span>Full Case Study</span>

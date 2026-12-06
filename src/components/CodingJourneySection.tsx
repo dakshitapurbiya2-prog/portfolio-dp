@@ -111,7 +111,7 @@ export function CodingJourneySection() {
           />
 
           {/* Live Verified Coding Platform Links */}
-          <div className="grid gap-6 md:grid-cols-3">
+          <div className="grid gap-px border border-border bg-border md:grid-cols-3">
             {codingJourney.platforms.map((platform) => {
               const Icon = iconForPlatform(platform.id);
               return (
@@ -120,11 +120,11 @@ export function CodingJourneySection() {
                   href={platform.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="atelier-card group flex flex-col justify-between rounded-2xl border border-border p-6 shadow-atelier"
+                  className="atelier-plate group flex flex-col justify-between bg-surface p-6 transition-colors hover:bg-elevated/70"
                 >
                   <div>
                     <div className="flex items-center justify-between">
-                      <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-bronze/35 bg-bronze-soft text-bronze">
+                      <span className="inline-flex h-9 w-9 items-center justify-center border border-bronze/40 bg-bronze-soft text-bronze">
                         <Icon className="h-4 w-4" />
                       </span>
                       <ArrowUpRight className="h-4 w-4 text-muted transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-bronze" />
@@ -147,7 +147,7 @@ export function CodingJourneySection() {
           </div>
 
           {/* Real Live GitHub Activity (Only shown when real API data is available) */}
-          <div className="mt-8 rounded-2xl border border-border bg-surface p-6 sm:p-8">
+          <div className="mt-8 border border-border bg-surface p-6 sm:p-8">
             <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border pb-4">
               <div className="flex items-center gap-2.5">
                 <GitBranch className="h-4 w-4 text-bronze" />
@@ -158,11 +158,11 @@ export function CodingJourneySection() {
 
               {fetchState === 'loaded' && profile ? (
                 <div className="flex flex-wrap items-center gap-3 font-mono text-xs">
-                  <span className="rounded-full border border-border bg-atelier px-3 py-1 text-ink-secondary">
+                  <span className="border border-border bg-atelier px-3 py-1 text-ink-secondary">
                     Public Repositories:{' '}
                     <strong className="text-bronze">{profile.public_repos}</strong>
                   </span>
-                  <span className="rounded-full border border-border bg-atelier px-3 py-1 text-ink-secondary">
+                  <span className="border border-border bg-atelier px-3 py-1 text-ink-secondary">
                     Followers:{' '}
                     <strong className="text-ink">{profile.followers}</strong>
                   </span>

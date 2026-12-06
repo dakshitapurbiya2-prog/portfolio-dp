@@ -3,38 +3,38 @@
 @tailwind utilities;
 
 @layer base {
-  /* Primary Theme: Deep Midnight Atelier (Charcoal Navy + Champagne Bronze + Steel Blue) */
+  /* Primary Theme: Deep Midnight Atelier (Obsidian Navy + Burnished Bronze + Steel) */
   :root,
   [data-theme='atelier'] {
-    --bg-atelier: 11 14 20;           /* #0B0E14 Deep charcoal / midnight navy */
-    --bg-surface: 17 22 33;           /* #111621 Architectural dark surface */
-    --bg-elevated: 24 30 44;          /* #181E2C Elevated slate */
+    --bg-atelier: 9 12 18;            /* #090C12 Deep obsidian navy */
+    --bg-surface: 15 19 29;           /* #0F131D Architectural slab */
+    --bg-elevated: 22 28 41;          /* #161C29 Elevated plinth */
     --bg-ivory: 244 239 230;          /* #F4EFE6 Warm ivory */
     --text-ink: 244 239 230;          /* #F4EFE6 Warm ivory ink */
     --text-secondary: 212 206 196;    /* #D4CEC4 Soft parchment */
     --text-muted: 147 155 170;        /* #939BAA Muted slate */
-    --border-subtle: 41 49 66;        /* #293142 Architectural hairline */
-    --accent-bronze: 200 162 122;     /* #C8A27A Muted metallic bronze */
-    --accent-bronze-light: 222 192 154; /* #DEC09A Champagne gold */
+    --border-subtle: 39 46 62;        /* #272E3E Fine architectural rule */
+    --accent-bronze: 200 162 122;     /* #C8A27A Burnished bronze */
+    --accent-bronze-light: 226 198 158; /* #E2C69E Champagne gold */
     --accent-steel: 110 143 166;      /* #6E8FA6 Subtle steel blue */
-    --accent-bronze-soft: 34 29 24;   /* Warm dark bronze tint */
+    --accent-bronze-soft: 32 27 22;   /* Warm bronze shadow tint */
     color-scheme: dark;
   }
 
   /* Optional Light Theme: Warm Ivory Heritage Gallery */
   [data-theme='ivory'] {
-    --bg-atelier: 244 239 230;        /* #F4EFE6 Warm ivory */
-    --bg-surface: 251 248 242;        /* #FBF8F2 Soft cream paper */
-    --bg-elevated: 234 227 213;       /* #EAE3D5 Stone ivory */
-    --bg-ivory: 17 22 33;             /* Contrast deep navy */
-    --text-ink: 18 22 30;             /* #12161E Deep charcoal */
-    --text-secondary: 54 60 72;       /* #363C48 Charcoal ink */
-    --text-muted: 105 110 120;        /* #696E78 Slate grey */
-    --border-subtle: 214 205 190;     /* #D6CDBE Warm stone hairline */
-    --accent-bronze: 150 108 66;      /* #966C42 Antique bronze */
-    --accent-bronze-light: 180 138 92;
-    --accent-steel: 74 107 130;       /* #4A6B82 Steel blue */
-    --accent-bronze-soft: 237 226 211;
+    --bg-atelier: 243 237 226;        /* #F3EDE2 Archival limestone ivory */
+    --bg-surface: 250 246 239;        /* #FAF6EF Fine cotton paper */
+    --bg-elevated: 232 224 209;       /* #E8E0D1 Stone plinth */
+    --bg-ivory: 15 19 29;             /* Contrast obsidian */
+    --text-ink: 17 21 29;             /* #11151D Charcoal ink */
+    --text-secondary: 52 58 70;       /* #343A46 Graphite */
+    --text-muted: 102 108 118;        /* #666C76 Warm stone grey */
+    --border-subtle: 210 200 184;     /* #D2C8B8 Hairline stone rule */
+    --accent-bronze: 146 104 60;      /* #92683C Antique bronze */
+    --accent-bronze-light: 178 134 86;
+    --accent-steel: 70 102 124;       /* #46667C Steel blue */
+    --accent-bronze-soft: 236 225 208;
     color-scheme: light;
   }
 
@@ -54,23 +54,44 @@
 @layer utilities {
   .atelier-grid {
     background-image:
-      linear-gradient(to right, rgb(var(--border-subtle) / 0.24) 1px, transparent 1px),
-      linear-gradient(to bottom, rgb(var(--border-subtle) / 0.24) 1px, transparent 1px);
-    background-size: 56px 56px;
+      linear-gradient(to right, rgb(var(--border-subtle) / 0.2) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(var(--border-subtle) / 0.2) 1px, transparent 1px);
+    background-size: 64px 64px;
   }
 
+  /* Tactile fine architectural archival film texture */
+  .atelier-grain {
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
+  }
+
+  /* Sharp gallery slab (replaces generic rounded SaaS cards) */
+  .atelier-plate {
+    background: linear-gradient(
+      180deg,
+      rgb(var(--bg-surface)) 0%,
+      rgb(var(--bg-atelier) / 0.96) 100%
+    );
+    transition: border-color 280ms ease, box-shadow 280ms ease, transform 280ms ease;
+  }
+
+  .atelier-plate:hover {
+    border-color: rgb(var(--accent-bronze) / 0.55);
+    box-shadow: 0 28px 64px -30px rgba(0, 0, 0, 0.78);
+  }
+
+  /* Legacy alias preserved for modal containers */
   .atelier-card {
     background: linear-gradient(
       180deg,
       rgb(var(--bg-surface)) 0%,
-      rgb(var(--bg-atelier) / 0.94) 100%
+      rgb(var(--bg-atelier) / 0.96) 100%
     );
-    transition: border-color 260ms ease, transform 260ms ease, box-shadow 260ms ease;
+    transition: border-color 280ms ease, box-shadow 280ms ease;
   }
 
-  .atelier-card:hover {
-    border-color: rgb(var(--accent-bronze) / 0.55);
-    box-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.72), 0 0 36px -18px rgb(var(--accent-bronze) / 0.25);
+  /* Heritage Indian cusped arch clip silhouette */
+  .arch-niche-clip {
+    clip-path: path('M 0,100% L 0,34% C 0,18% 18%,8% 34%,4% Q 44%,1.5% 50%,0 Q 56%,1.5% 66%,4% C 82%,8% 100%,18% 100%,34% L 100%,100% Z');
   }
 }
 
@@ -84,19 +105,38 @@
   }
 }
 
-@keyframes reveal-up {
+@keyframes slow-spin {
   from {
-    opacity: 0;
-    transform: translateY(18px);
+    transform: rotate(0deg);
   }
   to {
-    opacity: 1;
-    transform: translateY(0);
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-33.333%);
   }
 }
 
 .animate-float-arch {
   animation: float-arch 7s ease-in-out infinite;
+}
+
+.atelier-spin {
+  animation: slow-spin 26s linear infinite;
+}
+
+.atelier-marquee {
+  animation: marquee-scroll 34s linear infinite;
+}
+
+.atelier-marquee:hover {
+  animation-play-state: paused;
 }
 
 .reveal-section {
@@ -115,7 +155,9 @@
   html {
     scroll-behavior: auto;
   }
-  .animate-float-arch {
+  .animate-float-arch,
+  .atelier-spin,
+  .atelier-marquee {
     animation: none;
   }
   .reveal-section {

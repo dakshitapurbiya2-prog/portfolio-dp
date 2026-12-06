@@ -100,7 +100,7 @@ export function ContactSection() {
 
           <div className="grid gap-10 lg:grid-cols-12">
             <div className="space-y-4 lg:col-span-5">
-              <div className="atelier-card rounded-2xl border border-border p-6 shadow-atelier">
+              <div className="atelier-plate border border-border p-6 shadow-atelier">
                 <div className="font-mono text-xs uppercase tracking-[0.14em] text-bronze">
                   Direct Email
                 </div>
@@ -114,7 +114,7 @@ export function ContactSection() {
                 <button
                   type="button"
                   onClick={handleCopyEmail}
-                  className="mt-4 inline-flex items-center gap-2 rounded-full border border-border bg-atelier px-3.5 py-1.5 font-mono text-xs text-ink-secondary transition-colors hover:border-bronze hover:text-ink"
+                  className="mt-4 inline-flex items-center gap-2 border border-border bg-atelier px-3.5 py-1.5 font-mono text-xs text-ink-secondary transition-colors hover:border-bronze hover:text-ink"
                 >
                   {copied ? (
                     <>
@@ -130,7 +130,7 @@ export function ContactSection() {
                 </button>
               </div>
 
-              <div className="atelier-card rounded-2xl border border-border p-6 shadow-atelier">
+              <div className="atelier-plate border border-border p-6 shadow-atelier">
                 <div className="mb-4 font-mono text-xs uppercase tracking-[0.14em] text-muted">
                   Social &amp; Code
                 </div>
@@ -139,7 +139,7 @@ export function ContactSection() {
                     href={socials.linkedin}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center justify-between rounded-xl border border-border bg-atelier/75 px-4 py-3 text-sm font-medium text-ink transition-colors hover:border-bronze/60"
+                    className="flex items-center justify-between border border-border bg-atelier/75 px-4 py-3 text-sm font-medium text-ink transition-colors hover:border-bronze/60"
                   >
                     <span className="flex items-center gap-2.5">
                       <Linkedin className="h-4 w-4 text-bronze" />
@@ -152,7 +152,7 @@ export function ContactSection() {
                     href={socials.github}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center justify-between rounded-xl border border-border bg-atelier/75 px-4 py-3 text-sm font-medium text-ink transition-colors hover:border-bronze/60"
+                    className="flex items-center justify-between border border-border bg-atelier/75 px-4 py-3 text-sm font-medium text-ink transition-colors hover:border-bronze/60"
                   >
                     <span className="flex items-center gap-2.5">
                       <Github className="h-4 w-4 text-bronze" />
@@ -168,7 +168,7 @@ export function ContactSection() {
               <form
                 onSubmit={handleSubmit}
                 noValidate
-                className="atelier-card rounded-2xl border border-border p-6 shadow-atelier sm:p-8"
+                className="atelier-plate border border-border p-6 shadow-atelier sm:p-8"
               >
                 <div className="grid gap-5 sm:grid-cols-2">
                   <div>
@@ -186,7 +186,7 @@ export function ContactSection() {
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder="Your name"
-                      className="mt-2 w-full rounded-xl border border-border bg-atelier px-4 py-2.5 text-sm text-ink placeholder:text-muted/70 focus:border-bronze focus:outline-none"
+                      className="mt-2 w-full border border-border bg-atelier px-4 py-2.5 text-sm text-ink placeholder:text-muted/70 focus:border-bronze focus:outline-none"
                     />
                   </div>
 
@@ -205,7 +205,7 @@ export function ContactSection() {
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="you@example.com"
-                      className="mt-2 w-full rounded-xl border border-border bg-atelier px-4 py-2.5 text-sm text-ink placeholder:text-muted/70 focus:border-bronze focus:outline-none"
+                      className="mt-2 w-full border border-border bg-atelier px-4 py-2.5 text-sm text-ink placeholder:text-muted/70 focus:border-bronze focus:outline-none"
                     />
                   </div>
                 </div>
@@ -225,14 +225,14 @@ export function ContactSection() {
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
                     placeholder="Tell me about an idea, hackathon, or collaboration..."
-                    className="mt-2 w-full resize-y rounded-xl border border-border bg-atelier px-4 py-3 text-sm text-ink placeholder:text-muted/70 focus:border-bronze focus:outline-none"
+                    className="mt-2 w-full resize-y border border-border bg-atelier px-4 py-3 text-sm text-ink placeholder:text-muted/70 focus:border-bronze focus:outline-none"
                   />
                 </div>
 
                 {feedback ? (
                   <p
                     role="status"
-                    className={`mt-4 rounded-xl border px-4 py-2.5 text-xs ${
+                    className={`mt-4 border px-4 py-2.5 text-xs ${
                       status === 'error'
                         ? 'border-red-400/40 bg-red-500/10 text-red-300'
                         : 'border-bronze/40 bg-bronze-soft text-ink'
@@ -249,7 +249,7 @@ export function ContactSection() {
                   <button
                     type="submit"
                     disabled={status === 'submitting'}
-                    className="inline-flex items-center gap-2 rounded-full bg-bronze px-6 py-2.5 text-sm font-semibold text-atelier shadow-bronze transition-colors hover:bg-bronze-light disabled:opacity-60"
+                    className="inline-flex items-center gap-2 bg-bronze px-6 py-3 text-sm font-semibold text-atelier shadow-bronze transition-colors hover:bg-bronze-light disabled:opacity-60"
                   >
                     <Send className="h-4 w-4" />
                     <span>{status === 'submitting' ? 'Sending...' : 'Send Message'}</span>

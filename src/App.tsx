@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react';
+import { ArchitecturalDivider } from './components/ArchitecturalDivider';
 import { ArchitecturalPortal } from './components/ArchitecturalPortal';
+import { AtelierCursorAura } from './components/AtelierCursorAura';
 import { BeyondScreenSection } from './components/BeyondScreenSection';
 import { ChapterRail } from './components/ChapterRail';
 import { CodingJourneySection } from './components/CodingJourneySection';
@@ -84,10 +86,16 @@ export function App() {
   };
 
   return (
-    <div className="min-h-screen bg-atelier text-ink transition-colors duration-300">
+    <div className="relative min-h-screen bg-atelier text-ink transition-colors duration-300">
+      <div
+        aria-hidden="true"
+        className="atelier-grain pointer-events-none fixed inset-0 z-10"
+      />
+      <AtelierCursorAura />
+
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-bronze focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-atelier"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-bronze focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-atelier"
       >
         Skip to content
       </a>
@@ -120,8 +128,18 @@ export function App() {
 
       <ChapterRail />
 
-      <main id="main-content">
+      <main id="main-content" className="relative z-10">
         <Hero />
+        <ArchitecturalDivider
+          items={[
+            'Vision-Language AI',
+            'Multilingual NLP',
+            'Geospatial Telemetry',
+            'Document Intelligence',
+            'B.Tech CSE (AI & ML)',
+            'Modern Digital Atelier',
+          ]}
+        />
         <ProjectsSection
           inspectedProjectId={inspectedProjectId}
           onInspectProject={setInspectedProjectId}
