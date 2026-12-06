@@ -41,11 +41,9 @@ export function ArchitecturalPortal({ open, onEnter }: ArchitecturalPortalProps)
     };
 
     document.addEventListener('keydown', onKeyDown);
-    document.body.style.overflow = 'hidden';
 
     return () => {
       document.removeEventListener('keydown', onKeyDown);
-      document.body.style.overflow = '';
     };
   }, [open, onEnter]);
 

@@ -41,7 +41,7 @@ export function TechnicalWorldSection({
       const row = Math.floor(idx / 2);
       return {
         ...item,
-        x: col === 0 ? 58 : 168,
+        x: col === 0 ? 18 : 154,
         y: 34 + row * 34,
       };
     });

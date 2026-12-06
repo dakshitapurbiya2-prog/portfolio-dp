@@ -88,11 +88,6 @@
     );
     transition: border-color 280ms ease, box-shadow 280ms ease;
   }
-
-  /* Heritage Indian cusped arch clip silhouette */
-  .arch-niche-clip {
-    clip-path: path('M 0,100% L 0,34% C 0,18% 18%,8% 34%,4% Q 44%,1.5% 50%,0 Q 56%,1.5% 66%,4% C 82%,8% 100%,18% 100%,34% L 100%,100% Z');
-  }
 }
 
 @keyframes float-arch {

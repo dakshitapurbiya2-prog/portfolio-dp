@@ -13,24 +13,41 @@ export function Reveal({ children, className = '' }: RevealProps) {
     const el = ref.current;
     if (!el) return;
 
-    const rect = el.getBoundingClientRect();
-    if (rect.top < window.innerHeight + 60) {
-      setVisible(true);
-      return;
-    }
+    const checkVisibility = () => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight + 100) {
+        setVisible(true);
+        return true;
+      }
+      return false;
+    };
+
+    if (checkVisibility()) return;
 
     const observer = new IntersectionObserver(
       (entries) => {
         if (entries.some((entry) => entry.isIntersecting)) {
           setVisible(true);
           observer.disconnect();
+          window.removeEventListener('scroll', onScroll);
         }
       },
       { rootMargin: '0px 0px -20px 0px', threshold: 0 }
     );
 
+    const onScroll = () => {
+      if (checkVisibility()) {
+        observer.disconnect();
+        window.removeEventListener('scroll', onScroll);
+      }
+    };
+
     observer.observe(el);
-    return () => observer.disconnect();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('scroll', onScroll);
+    };
   }, []);
 
   return (

@@ -200,7 +200,6 @@ export function Hero() {
                     height={860}
                     loading="eager"
                     decoding="async"
-                    fetchPriority="high"
                     className="aspect-[4/4.35] w-full object-cover object-top"
                   />
                   {/* Subtle Metallic Cusped Crown Line Overlay (does not obscure face) */}

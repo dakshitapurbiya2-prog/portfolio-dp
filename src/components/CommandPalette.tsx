@@ -56,11 +56,9 @@ export function CommandPalette({
       return;
     }
     const timer = window.setTimeout(() => inputRef.current?.focus(), 20);
-    document.body.style.overflow = 'hidden';
 
     return () => {
       window.clearTimeout(timer);
-      document.body.style.overflow = '';
     };
   }, [open]);
 

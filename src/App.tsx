@@ -56,6 +56,15 @@ export function App() {
   }, []);
 
   useEffect(() => {
+    const hasOpenOverlay =
+      portalOpen || commandOpen || briefOpen || inspectedProjectId !== null;
+    document.body.style.overflow = hasOpenOverlay ? 'hidden' : '';
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [portalOpen, commandOpen, briefOpen, inspectedProjectId]);
+
+  useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
     const metaTheme = document.querySelector('meta[name="theme-color"]');
     if (metaTheme) {

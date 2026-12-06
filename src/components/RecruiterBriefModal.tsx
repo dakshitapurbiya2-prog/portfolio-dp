@@ -29,11 +29,9 @@ export function RecruiterBriefModal({ open, onClose }: RecruiterBriefModalProps)
       if (event.key === 'Escape') onClose();
     };
     document.addEventListener('keydown', onKeyDown);
-    document.body.style.overflow = 'hidden';
 
     return () => {
       document.removeEventListener('keydown', onKeyDown);
-      document.body.style.overflow = '';
     };
   }, [open, onClose]);
 

@@ -46,11 +46,9 @@ export function ProjectsSection({
     };
 
     document.addEventListener('keydown', onKeyDown);
-    document.body.style.overflow = 'hidden';
 
     return () => {
       document.removeEventListener('keydown', onKeyDown);
-      document.body.style.overflow = '';
     };
   }, [modalProject, onInspectProject]);
 
